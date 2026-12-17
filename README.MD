@@ -13,4 +13,4 @@ Run:
 **OR** Download binary from release page
 
 > [!WARNING]
-> I haven’t tested this on systems other than Linux. I cannot guarantee that it will work.
+> As of 17.12.2026, NekoTime is tested and distributed only on Windows. Linux binaries were removed due to compatibility issues - support for Linux may return later.

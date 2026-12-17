@@ -1,5 +1,14 @@
 from tkinter import *
 from datetime import datetime
+import sys
+from pathlib import Path
+
+def get_asset(path: str) -> Path:
+    if getattr(sys, "frozen", False):
+        base_dir = Path(sys._MEIPASS)
+    else:
+        base_dir = Path(__file__).resolve().parent
+    return base_dir / path
 
 root = Tk()
 root.title("NekoTime")
@@ -9,16 +18,16 @@ root.update_idletasks()
 canvas = Canvas(bg="black", width=250, height=130, highlightthickness=0)
 canvas.pack(anchor=CENTER, expand=1)
 root.wm_attributes("-alpha", "0.6")
-zero = PhotoImage(file="digits/0.gif")
-one = PhotoImage(file="digits/1.gif")
-two = PhotoImage(file="digits/2.gif")
-three = PhotoImage(file="digits/3.gif")
-four = PhotoImage(file="digits/4.gif")
-five = PhotoImage(file="digits/5.gif")
-six = PhotoImage(file="digits/6.gif")
-seven = PhotoImage(file="digits/7.gif")
-eight = PhotoImage(file="digits/8.gif")
-nine = PhotoImage(file="digits/9.gif")
+zero = PhotoImage(file=get_asset("digits/0.gif"))
+one = PhotoImage(file=get_asset("digits/1.gif"))
+two = PhotoImage(file=get_asset("digits/2.gif"))
+three = PhotoImage(file=get_asset("digits/3.gif"))
+four = PhotoImage(file=get_asset("digits/4.gif"))
+five = PhotoImage(file=get_asset("digits/5.gif"))
+six = PhotoImage(file=get_asset("digits/6.gif"))
+seven = PhotoImage(file=get_asset("digits/7.gif"))
+eight = PhotoImage(file=get_asset("digits/8.gif"))
+nine = PhotoImage(file=get_asset("digits/9.gif"))
 digits = [zero, one, two, three, four, five, six, seven, eight, nine]
 def draw():
     canvas.delete("all")
